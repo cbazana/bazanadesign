@@ -529,3 +529,8 @@ body {
   .intro-stats { flex-direction: row; flex-wrap: wrap; }
   .stat-card { flex: 1 1 140px; }
 }
+
+/* Consentimento LGPD */
+.aceite { display: flex; gap: var(--space-3); align-items: flex-start; margin-top: var(--space-5); font-size: 14px; line-height: 1.5; color: var(--text-muted); cursor: pointer; }
+.aceite input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--primary-500); }
+.aceite a { color: #6BBE9C; text-decoration: underline; text-underline-offset: 3px; }

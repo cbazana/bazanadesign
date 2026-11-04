@@ -74,6 +74,10 @@
       if (!field.value.trim()) return false;
     }
 
+    // Consentimento LGPD (caixa sem name: não vai junto com as respostas)
+    const aceite = step.querySelector('.aceite input[required]');
+    if (aceite && !aceite.checked) return false;
+
     // Opção obrigatória
     const optionList = step.querySelector('.option-list[data-field]');
     if (optionList) {

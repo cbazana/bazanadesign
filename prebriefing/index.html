@@ -88,6 +88,9 @@ textarea{resize:vertical;min-height:112px;display:block}
 .radios label:hover{border-color:var(--green-dim)}
 .radios input{width:auto;accent-color:var(--green);flex:0 0 auto;box-shadow:none}
 .radios label:focus-within{border-color:var(--green)}
+.aceite{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;line-height:21px;color:var(--gray);cursor:pointer}
+.aceite input{width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:var(--green);box-shadow:none}
+.aceite a{color:var(--logo);text-decoration:underline;text-underline-offset:3px}
 .radios label.sel{border-color:var(--green);background:rgba(49,152,113,.12);color:var(--white)}
 
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:var(--bg);font-family:var(--body);font-weight:700;font-size:16px;line-height:24px;border:none;border-radius:8px;padding:12px 24px;cursor:pointer;transition:transform .15s,background .15s}
@@ -266,6 +269,7 @@ body.enviado header{padding-bottom:0}
         <div class="eb">Pergunta 10 de 10</div>
         <div class="q" id="q10t">Qual faixa de investimento você tem em mente?</div>
         <div class="ans"><div class="radios" role="radiogroup" aria-labelledby="q10t"><label><input type="radio" id="q10a" name="q10" value="Até R$ 2 mil"><span>Até R$ 2 mil</span></label><label><input type="radio" id="q10b" name="q10" value="De R$ 2 a 5 mil"><span>De R$ 2 a 5 mil</span></label><label><input type="radio" id="q10c" name="q10" value="De R$ 5 a 10 mil"><span>De R$ 5 a 10 mil</span></label><label><input type="radio" id="q10d" name="q10" value="Acima de R$ 10 mil"><span>Acima de R$ 10 mil</span></label></div></div>
+        <label class="aceite"><input type="checkbox" id="aceite" name="aceite"><span>Concordo em ser contatado pela Bazana Design sobre este pedido. Meus dados são usados só para isso, como explica a <a href="/privacidade" target="_blank">política de privacidade</a>.</span></label>
         <div class="nav"><button class="lnk back" type="button">Voltar</button><div class="dir"><button class="btn" type="submit">Enviar respostas</button></div></div>
       </div>
     </section>
@@ -292,13 +296,14 @@ body.enviado header{padding-bottom:0}
   var steps=[].slice.call(form.querySelectorAll('.step')),cur=0,ate=0;
   var calmo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* passo 0 = dados de contato; passos 1 a 10 = perguntas */
-  var KEYS=[['nome','whatsapp'],['q1'],['q2'],['q3'],['q4'],['q5a','q5b'],['q6'],['q7'],['q8'],['q9'],['q10']];
+  var KEYS=[['nome','whatsapp'],['q1'],['q2'],['q3'],['q4'],['q5a','q5b'],['q6'],['q7'],['q8'],['q9'],['q10','aceite']];
   var TOTAL=KEYS.length-1;
   function val(n){var el=form.elements[n];return el?String(el.value==null?'':el.value).trim():''}
   function digitos(v){return v.replace(/\D/g,'')}
   function valido(k){
     if(k==='whatsapp')return digitos(val(k)).length>=10;
     if(k==='nome')return val(k).length>=2;
+    if(k==='aceite')return form.elements.aceite.checked;
     return val(k)!=='';
   }
   function atualiza(){
