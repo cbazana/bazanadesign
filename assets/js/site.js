@@ -221,6 +221,30 @@ void main(){
     menu.classList.remove('aberto');
   }));
 
+  // Serviços: faixa contínua. Duplica os cards (cópias escondidas de leitores de tela e do Tab)
+  // e calcula distância e duração para uma velocidade lenta e constante.
+  const trilho = document.getElementById('servs');
+  if (trilho && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const originais = [...trilho.children];
+    originais.forEach((c) => {
+      const copia = c.cloneNode(true);
+      copia.setAttribute('aria-hidden', 'true');
+      copia.setAttribute('tabindex', '-1');
+      copia.classList.add('copia');
+      trilho.appendChild(copia);
+    });
+    const VELOCIDADE = 28; // pixels por segundo
+    const mede = () => {
+      const dist = trilho.children[originais.length].offsetLeft - originais[0].offsetLeft;
+      trilho.style.setProperty('--dist', dist + 'px');
+      trilho.style.setProperty('--dur', (dist / VELOCIDADE).toFixed(1) + 's');
+    };
+    trilho.classList.add('auto');
+    mede();
+    window.addEventListener('resize', mede);
+    document.fonts && document.fonts.ready.then(mede);
+  }
+
   // Dropdown de serviços
   const drop = document.querySelector('.drop');
   const dropBtn = drop.querySelector('.drop-btn');
@@ -233,7 +257,7 @@ void main(){
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrop(false); });
 
   // Revelar ao rolar
-  const alvos = document.querySelectorAll('.sec-head, .dor, .serv, .jornada li, .etapas li, .ad-item, .contato-txt, .contato-form, .faq-lista');
+  const alvos = document.querySelectorAll('.sec-head, .dor, .carr, .jornada li, .etapas li, .ad-item, .contato-txt, .contato-form, .faq-lista');
   const jornada = document.querySelector('.jornada');
   if (!('IntersectionObserver' in window)) { if (jornada) jornada.style.setProperty('--prog', 1); return; }
   alvos.forEach((el) => el.classList.add('rev'));

@@ -48,7 +48,8 @@
 .etapas-pe { border-top-color: rgba(251,250,242,.14); }
 .sec-verde .btn { background: #CEB869; color: #352715; }
 .sec-verde .btn:hover { background: #DDD294; }
-.final::before { background: radial-gradient(ellipse 700px 400px at 50% 100%, rgba(196,165,75,.22), transparent 70%); }
+.final-card { background: linear-gradient(180deg, rgba(251,250,242,.95), rgba(251,250,242,.82)); border-color: rgba(99,76,43,.14); }
+.final h2 em { color: inherit; }
 
 /* Vídeo do hero desligado na versão clara */
 .hero-bg { display: none; }
@@ -59,3 +60,6 @@
 .btn-escuro { background: #352715; color: #FBFAF2; }
 
 .vidro { display: none; }
+
+.btn-contorno { color: var(--n950, #121212); border-color: rgba(18,18,18,.2); }
+
