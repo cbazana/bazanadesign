@@ -496,7 +496,7 @@ body {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  margin-top: var(--space-6);
+  margin-top: auto;
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-subtle);
   font-size: 12px;
