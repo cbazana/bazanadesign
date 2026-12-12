@@ -180,6 +180,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .sec-alt { background: var(--surface); border-block: 1px solid var(--line); }
 .sec-head { display: grid; gap: 14px; max-width: 46em; margin-bottom: clamp(36px, 5vw, 56px); }
 .sec-head h2, .sobre h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; }
+.metodo-nome { display: block; }
 .sec-head > p:not(.eyebrow) { font-size: 17px; color: var(--text); }
 
 /* Problema: painéis em tela cheia que sobem um sobre o outro conforme o scroll */
@@ -298,24 +299,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav-fake { display: flex; align-items: center; gap: 6px; padding: 12px 18px; }
 .nav-fake i { width: 9px; height: 9px; border-radius: 50%; background: #3A403D; }
 .nav-fake span { margin-left: 10px; font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 3px 12px; border-radius: var(--r-full); }
-.antes { margin: 0 18px 18px; background: #E9E6DF; color: #333; font-family: "Times New Roman", serif; border-radius: 6px; overflow: hidden; min-height: 260px; }
-.antes-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #2B3A67; color: #fff; padding: 10px 12px; font-size: 11px; }
-.antes-topo span { font-size: 9px; text-decoration: underline; }
-.antes-banner { background: linear-gradient(#8BA3C7, #5C7BA8); color: #fff; text-align: center; padding: 30px 10px; font-size: 18px; font-style: italic; text-shadow: 1px 1px 0 #333; }
-.antes-corpo { padding: 14px; font-size: 11px; line-height: 1.4; }
-.antes-cols { display: flex; gap: 8px; margin-top: 12px; }
-.antes-cols span { flex: 1; height: 42px; background: #CFCAC0; border: 1px dashed #999; }
-.depois { margin: 0 18px 18px; background: var(--n950); border-radius: 6px; overflow: hidden; min-height: 260px; border: 1px solid var(--line); }
-.depois-topo { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 11px; color: var(--muted); }
-.depois-topo b { font-family: var(--display); color: var(--p400); font-size: 13px; }
-.depois-hero { padding: 22px 16px 18px; display: grid; gap: 8px; background: radial-gradient(ellipse at 90% 0%, rgba(49,152,113,.25), transparent 60%); }
-.d-eyebrow { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--p400); font-weight: 600; }
-.d-h { font-family: var(--display); color: var(--n50); font-size: 19px; line-height: 1.25; max-width: 15em; }
-.d-btn { justify-self: start; margin-top: 4px; background: var(--p400); color: var(--n950); font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 5px; }
-.depois-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 16px; }
-.depois-cols span { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; }
-.depois-cols b { height: 6px; width: 60%; background: var(--p400); border-radius: 3px; opacity: .8; }
-.depois-cols i { height: 5px; width: 90%; background: #2C312F; border-radius: 3px; }
+.ad-item picture { display: block; margin: 0 18px 18px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.ad-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.ad-item:hover .ad-img { transform: scale(1.02); }
 .ad-selo { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--gold); background: var(--n950); border: 1px solid rgba(201,167,95,.5); border-radius: var(--r-full); padding: 4px 14px; white-space: nowrap; }
 
 /* Política de privacidade */
@@ -506,6 +492,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .final-halo::before { inset: -2px; padding: 3px; }
 @keyframes borda-gira { to { --borda-ang: 360deg; } }
 .final h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.12; max-width: 16em; letter-spacing: -.01em; }
+.final-sub strong { color: var(--n50); font-weight: 600; }
 .final h2 em { font-style: italic; font-weight: 400; color: #EFFAF4; }
 .final-sub { max-width: 34em; margin-top: 12px; font-size: clamp(16px, 1.4vw, 18px); color: var(--muted); }
 .final-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
