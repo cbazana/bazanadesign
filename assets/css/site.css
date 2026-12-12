@@ -681,3 +681,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-stat { border-right: none; border-bottom: 1px solid var(--line); }
   .hero-stat:last-child { border-bottom: none; }
 }
+
+/* .hero e' display:flex (layout antigo do shader) entao .wrap, sendo filho direto,
+   vira item flex e encolhe pelo conteudo em vez de ocupar a largura cheia. */
+.hero .wrap { width: 100%; }
+.hero:has(.hero-card) { padding: 112px 0 clamp(56px, 7vw, 96px); }
+.hero-card h1 em { color: var(--p400); font-style: italic; }
