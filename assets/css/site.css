@@ -666,7 +666,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex; flex-direction: column; gap: 8px;
 }
 .hero-stat:last-child { border-right: none; }
-.hs-topo { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.hs-topo { display: flex; align-items: center; justify-content: flex-end; }
 .hs-topo svg { width: 18px; height: 18px; color: var(--p400); flex-shrink: 0; }
 .hero-stat strong { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.6vw, 36px); color: var(--n50); line-height: 1.1; }
 .hs-d { font-size: 13px; color: var(--muted); }
