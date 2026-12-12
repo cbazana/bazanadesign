@@ -640,3 +640,44 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .rev { opacity: 1; transform: none; }
 }
+
+/* ---------- Hero: cartão com foto e stats ---------- */
+.hero-card {
+  position: relative; z-index: 2;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.hero-top { display: grid; grid-template-columns: 1fr clamp(300px, 36%, 460px); align-items: stretch; }
+.hero-txt { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
+.hero-txt .selo { margin-bottom: 24px; }
+.hero-txt h1 { font-size: clamp(30px, 3.2vw, 46px); max-width: none; }
+.hero-txt .lead { margin-top: 20px; }
+.hero-txt .hero-acoes { justify-content: flex-start; }
+.btn-hero svg { margin-right: 8px; flex-shrink: 0; }
+.hero-foto { margin: 0; min-height: 360px; position: relative; background: var(--surface-2); }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.hero-stat {
+  padding: 24px clamp(20px, 4vw, 36px);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hero-stat:last-child { border-right: none; }
+.hs-topo { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.hs-topo svg { width: 18px; height: 18px; color: var(--p400); flex-shrink: 0; }
+.hero-stat strong { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.6vw, 36px); color: var(--n50); line-height: 1.1; }
+.hs-d { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero-top { grid-template-columns: 1fr; }
+  .hero-foto { min-height: 260px; order: -1; }
+  .hero-txt { padding: clamp(24px, 6vw, 40px); }
+}
+@media (max-width: 560px) {
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-stat { border-right: none; border-bottom: 1px solid var(--line); }
+  .hero-stat:last-child { border-bottom: none; }
+}
